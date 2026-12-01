@@ -1,6 +1,7 @@
 import Conversation from "../models/Conversation.js";
 import Message from "../models/Message.js";
 import Company from "../models/Company.js";
+import createNotification from "../utils/createNotification.js";
 
 // Start a conversation
 export const createConversation = async (req, res) => {
@@ -98,6 +99,19 @@ export const sendMessage = async (req, res) => {
 
     conversation.lastMessage = message._id;
     await conversation.save();
+    const recipient = conversation.participants.find(
+  participant => participant.toString() !== req.user.id
+);
+
+if (recipient) {
+  await createNotification({
+    recipient,
+    sender: req.user.id,
+    type: "message",
+    content: "You received a new message",
+    relatedId: conversation._id
+  });
+}
 
     res.status(201).json({
       message: "Message sent successfully",

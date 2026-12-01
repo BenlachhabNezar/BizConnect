@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import Partnership from "../models/Partnership.js";
 import Company from "../models/Company.js";
+import createNotification from "../utils/createNotification.js";
 
 
 // Send a partnership request
@@ -63,6 +64,13 @@ export const createPartnershipRequest = async (req, res) => {
       receiver: receiverCompany.owner,
       message
     });
+    await createNotification({
+  recipient: receiverCompany.owner,
+  sender: req.user.id,
+  type: "partnership",
+  content: `${senderCompany.companyName} sent you a partnership request`,
+  relatedId: request._id
+});
 
     res.status(201).json({
       message: "Partnership request sent successfully",
@@ -130,6 +138,13 @@ export const acceptPartnershipRequest = async (req, res) => {
         message: "Pending request not found"
       });
     }
+     await createNotification({
+  recipient: request.sender,
+  sender: req.user.id,
+  type: "partnership",
+  content: "Your partnership request has been accepted",
+  relatedId: request._id
+});
 
     res.status(200).json({
       message: "Partnership request accepted",
@@ -163,6 +178,13 @@ export const rejectPartnershipRequest = async (req, res) => {
         message: "Pending request not found"
       });
     }
+     await createNotification({
+  recipient: request.sender,
+  sender: req.user.id,
+  type: "partnership",
+  content: "Your partnership request has been rejected",
+  relatedId: request._id
+});
 
     res.status(200).json({
       message: "Partnership request rejected",

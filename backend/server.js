@@ -8,6 +8,7 @@ import opportunityRoutes from "./routes/opportunityRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import partnershipRoutes from "./routes/partnershipRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
 
 
 dotenv.config();
@@ -28,6 +29,8 @@ app.use("/api/products", productRoutes);
 app.use("/api/partnerships", partnershipRoutes);
 //msg
 app.use("/api/messages", messageRoutes);
+//notif
+app.use("/api/notifications", notificationRoutes);
 
 app.get("/", (req, res) => {
   res.send("Welcome to BizConnect API!");
