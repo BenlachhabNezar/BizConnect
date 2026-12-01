@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import companyRoutes from "./routes/companyRoutes.js";
+import opportunityRoutes from "./routes/opportunityRoutes.js";
 
 dotenv.config();
 
@@ -15,6 +16,8 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 //company route
 app.use("/api/companies", companyRoutes);
+//oportunity 
+app.use("/api/opportunities", opportunityRoutes);
 
 app.get("/", (req, res) => {
   res.send("Welcome to BizConnect API!");
