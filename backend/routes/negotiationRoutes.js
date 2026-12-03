@@ -8,8 +8,11 @@ import {
   acceptNegotiation,
   rejectNegotiation,
   makeCounterOffer,
-  acceptCounterOffer
+  acceptCounterOffer,
+  rejectCounterOffer
 } from "../controllers/negotiationController.js";
+
+
 
 import protect from "../middleware/authMiddleware.js";
 
@@ -36,5 +39,7 @@ router.put("/:id/reject", rejectNegotiation);
 router.put("/:id/counter", makeCounterOffer);
 
 router.put("/:id/accept-counter", acceptCounterOffer);
+
+router.put("/:id/reject-counter", rejectCounterOffer);
 
 export default router;
