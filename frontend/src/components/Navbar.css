@@ -1,0 +1,148 @@
+
+
+.navbar {
+  width: 100%;
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(16, 43, 73, 0.08);
+  position: relative;
+  z-index: 100;
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #102b49;
+  font-size: 25px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0756b9;
+  color: white;
+  border-radius: 10px;
+  font-size: 25px;
+}
+
+.logo-blue {
+  color: #0756b9;
+}
+
+/* LIENS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: #263b53;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+  padding: 10px 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #0756b9;
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #0756b9;
+  border-radius: 5px;
+}
+
+/* BOUTONS */
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-login,
+.btn-register {
+  padding: 11px 19px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-login {
+  color: #102b49;
+  border: 1px solid #102b49;
+  background: white;
+}
+
+.btn-login:hover {
+  background: #edf4ff;
+}
+
+.btn-register {
+  color: white;
+  background: #0756b9;
+  border: 1px solid #0756b9;
+}
+
+.btn-register:hover {
+  background: #063f8a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-buttons {
+    justify-content: center;
+  }
+}
