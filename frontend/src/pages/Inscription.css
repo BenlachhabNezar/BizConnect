@@ -1,0 +1,148 @@
+
+.inscription-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: Arial, sans-serif;
+}
+
+/* IMAGE */
+
+.inscription-image {
+  background:
+    linear-gradient(rgba(5, 35, 75, 0.65), rgba(5, 35, 75, 0.65)),
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85");
+
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+}
+
+.image-overlay {
+  color: white;
+  max-width: 450px;
+}
+
+.image-overlay h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.image-overlay p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* FORMULAIRE */
+
+.inscription-form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 25px;
+  background: #f8fafc;
+}
+
+.inscription-form {
+  width: 100%;
+  max-width: 450px;
+}
+
+.back-home {
+  display: inline-block;
+  color: #0756b9;
+  text-decoration: none;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.inscription-form h2 {
+  color: #102b49;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.form-description {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* CHAMPS */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  color: #263b53;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5dfeb;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #0756b9;
+  box-shadow: 0 0 0 3px rgba(7, 86, 185, 0.1);
+}
+
+/* BOUTON */
+
+.inscription-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  background: #0756b9;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.inscription-button:hover {
+  background: #063f8a;
+}
+
+.login-text {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 22px;
+}
+
+.login-text a {
+  color: #0756b9;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .inscription-page {
+    grid-template-columns: 1fr;
+  }
+
+  .inscription-image {
+    min-height: 250px;
+    padding: 35px;
+  }
+
+  .image-overlay h1 {
+    font-size: 30px;
+  }
+}

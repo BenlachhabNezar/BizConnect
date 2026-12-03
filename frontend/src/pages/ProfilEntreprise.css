@@ -1,0 +1,368 @@
+
+.profil-page {
+  min-height: 100vh;
+  background: #f5f8fc;
+  color: #102b49;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.profil-header {
+  min-height: 75px;
+  padding: 15px 6%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.profil-logo {
+  color: #0756b9;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.profil-header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.profil-header nav a {
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profil-header nav a:hover {
+  color: #0756b9;
+}
+
+.profil-account {
+  background: #0756b9;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* BANNIÈRE */
+
+.profil-banner {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  padding: 40px 7%;
+  color: white;
+  background:
+    linear-gradient(rgba(5, 35, 75, 0.8), rgba(5, 35, 75, 0.8)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85");
+  background-position: center;
+  background-size: cover;
+}
+
+.banner-text span {
+  color: #a9ceff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.banner-text h1 {
+  font-size: 35px;
+  margin: 12px 0;
+}
+
+.banner-text p {
+  color: #e2eaf5;
+  line-height: 1.6;
+}
+
+/* CONTENU */
+
+.profil-container {
+  max-width: 1250px;
+  margin: -30px auto 50px;
+  padding: 0 25px;
+  position: relative;
+}
+
+/* ENTREPRISE */
+
+.company-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(16, 43, 73, 0.07);
+  margin-bottom: 25px;
+}
+
+.company-logo {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e3efff;
+  color: #0756b9;
+  border-radius: 12px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.company-title {
+  flex: 1;
+}
+
+.company-title h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.company-title p {
+  color: #64748b;
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.verified-status {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #e8f1fc;
+  color: #0756b9;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.edit-button,
+.save-button {
+  border: none;
+  background: #0756b9;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.edit-button:hover,
+.save-button:hover {
+  background: #063f8a;
+}
+
+/* COLONNES */
+
+.profil-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.profil-main,
+.profil-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* CARTES */
+
+.profil-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(16, 43, 73, 0.05);
+}
+
+.profil-card h3 {
+  color: #102b49;
+  font-size: 18px;
+  margin: 0 0 20px;
+}
+
+.profil-card > p {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.profil-card input,
+.profil-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5dfeb;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.profil-card input:focus,
+.profil-card textarea:focus {
+  border-color: #0756b9;
+}
+
+/* INFORMATIONS */
+
+.information-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.information-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.information-item span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.information-item strong {
+  color: #102b49;
+  font-size: 14px;
+}
+
+.save-button {
+  margin-top: 25px;
+}
+
+/* PRODUITS */
+
+.product-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #edf1f6;
+}
+
+.product-number {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e3efff;
+  color: #0756b9;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.product-placeholder h4 {
+  margin: 0 0 7px;
+  color: #102b49;
+}
+
+.product-placeholder p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* SIDEBAR */
+
+.profile-stat {
+  padding: 15px 0;
+  border-bottom: 1px solid #edf1f6;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.profile-stat strong {
+  color: #0756b9;
+  font-size: 16px;
+}
+
+.profile-stat span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.help-card {
+  background: #eaf2fd;
+}
+
+.help-card p {
+  font-size: 14px;
+}
+
+.help-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #0756b9;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+.profil-footer {
+  background: #071f3c;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 22px;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .profil-header {
+    flex-wrap: wrap;
+  }
+
+  .profil-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .profil-content {
+    grid-template-columns: 1fr;
+  }
+
+  .company-header {
+    flex-wrap: wrap;
+  }
+
+  .edit-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .profil-container {
+    padding: 0 15px;
+  }
+
+  .information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-text h1 {
+    font-size: 28px;
+  }
+
+  .company-header {
+    padding: 18px;
+  }
+}
