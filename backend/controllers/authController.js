@@ -7,20 +7,39 @@ export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string"
+    ) {
+      return res.status(400).json({
+        message: "Invalid input data"
+      });
+    }
+
+    const cleanName = name.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!cleanName || !cleanEmail || !password) {
       return res.status(400).json({
         message: "Please fill in all fields"
       });
     }
 
-    if (password.length < 8) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       return res.status(400).json({
-        message: "Password must contain at least 8 characters"
+        message: "Please enter a valid email address"
+      });
+    }
+
+    if (password.length < 8 || password.length > 128) {
+      return res.status(400).json({
+        message: "Password must contain between 8 and 128 characters"
       });
     }
 
     const existingUser = await User.findOne({
-      email: email.toLowerCase()
+      email: cleanEmail
     });
 
     if (existingUser) {
@@ -32,8 +51,8 @@ export const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
-      name,
-      email: email.toLowerCase(),
+      name: cleanName,
+      email: cleanEmail,
       password: hashedPassword
     });
 
@@ -48,9 +67,16 @@ export const registerUser = async (req, res) => {
     });
 
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Email already registered"
+      });
+    }
+
+    console.error("Registration error:", error);
+
     res.status(500).json({
-      message: "Registration failed",
-      error: error.message
+      message: "Registration failed"
     });
   }
 };
@@ -61,14 +87,19 @@ export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
-        message: "Please enter email and password"
+        message: "Please enter valid email and password"
       });
     }
 
     const user = await User.findOne({
-      email: email.toLowerCase()
+      email: email.trim().toLowerCase()
     });
 
     if (!user) {
@@ -108,12 +139,15 @@ export const loginUser = async (req, res) => {
     });
 
   } catch (error) {
+    console.error("Login error:", error);
+
     res.status(500).json({
-      message: "Login failed",
-      error: error.message
+      message: "Login failed"
     });
   }
 };
+
+
 // GET USER PROFILE
 export const getProfile = async (req, res) => {
   try {
@@ -131,9 +165,10 @@ export const getProfile = async (req, res) => {
     });
 
   } catch (error) {
+    console.error("Profile error:", error);
+
     res.status(500).json({
-      message: "Error retrieving profile",
-      error: error.message
+      message: "Error retrieving profile"
     });
   }
 };

@@ -18,6 +18,6 @@ router.get("/my-company", protect, getMyCompany);
 router.put("/my-company", protect, updateCompany);
 router.get("/", protect, getAllCompanies);
 
-router.get("/:id", getCompanyById);
+router.get("/:id", protect, getCompanyById);
 
 export default router;

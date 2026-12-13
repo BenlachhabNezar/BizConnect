@@ -13,11 +13,23 @@ export const createCompany = async (req, res) => {
       country
     } = req.body;
 
-    if (!companyName || !sector || !description || !phone || !address) {
-      return res.status(400).json({
-        message: "Please fill in all required fields"
-      });
-    }
+    const requiredFields = [
+  companyName,
+  sector,
+  description,
+  phone,
+  address
+];
+
+if (
+  requiredFields.some(
+    (field) => typeof field !== "string" || !field.trim()
+  )
+) {
+  return res.status(400).json({
+    message: "Please fill in all required fields with valid text"
+  });
+}
 
     const existingCompany = await Company.findOne({
       owner: req.user.id
@@ -45,12 +57,19 @@ export const createCompany = async (req, res) => {
       company
     });
 
-  } catch (error) {
+ } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "You already have a company profile"
+      });
+    }
+
+    console.error("Company creation error:", error);
+
     res.status(500).json({
-      message: "Company creation failed",
-      error: error.message
+      message: "Company creation failed"
     });
-  }
+}
 };
 
 
@@ -147,10 +166,20 @@ export const updateCompany = async (req, res) => {
     });
 
     if (Object.keys(updates).length === 0) {
-      return res.status(400).json({
-        message: "No valid fields provided for update"
-      });
-    }
+  return res.status(400).json({
+    message: "No valid fields provided for update"
+  });
+}
+
+for (const [field, value] of Object.entries(updates)) {
+  if (typeof value !== "string" || !value.trim()) {
+    return res.status(400).json({
+      message: `${field} must contain valid text`
+    });
+  }
+
+  updates[field] = value.trim();
+}
 
     const company = await Company.findOneAndUpdate(
       { owner: req.user.id },

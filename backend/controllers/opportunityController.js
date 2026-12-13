@@ -1,6 +1,8 @@
 import Opportunity from "../models/Opportunity.js";
 import Company from "../models/Company.js";
 
+const isValidId = (id) => /^[0-9a-fA-F]{24}$/.test(id);
+
 // CREATE OPPORTUNITY
 export const createOpportunity = async (req, res) => {
   try {
@@ -13,11 +15,26 @@ export const createOpportunity = async (req, res) => {
     } = req.body;
 
     // Check required fields
-    if (!title || !category || !description || !location) {
-      return res.status(400).json({
-        message: "Please fill in all required fields."
-      });
-    }
+    const requiredFields = [title, category, description, location];
+
+if (
+  requiredFields.some(
+    (field) => typeof field !== "string" || !field.trim()
+  )
+) {
+  return res.status(400).json({
+    message: "Please fill in all required fields with valid text."
+  });
+}
+
+if (
+  budget !== undefined &&
+  (!Number.isFinite(Number(budget)) || Number(budget) < 0)
+) {
+  return res.status(400).json({
+    message: "Budget must be a valid non-negative number."
+  });
+}
 
     // Find the user's company
     const company = await Company.findOne({
@@ -32,14 +49,14 @@ export const createOpportunity = async (req, res) => {
 
     // Create opportunity
     const opportunity = await Opportunity.create({
-      title,
-      category,
-      description,
-      location,
-      budget: budget || 0,
-      company: company._id,
-      owner: req.user.id
-    });
+  title: title.trim(),
+  category: category.trim(),
+  description: description.trim(),
+  location: location.trim(),
+  budget: budget === undefined || budget === "" ? 0 : Number(budget),
+  company: company._id,
+  owner: req.user.id
+});
 
     res.status(201).json({
       message: "Opportunity created successfully!",
@@ -58,32 +75,41 @@ export const createOpportunity = async (req, res) => {
 export const getAllOpportunities = async (req, res) => {
   try {
     const { search, category, location } = req.query;
+    const escapeRegex = (value) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const safeSearch =
+  typeof search === "string" ? escapeRegex(search.trim()) : "";
+
+const safeCategory =
+  typeof category === "string" ? escapeRegex(category.trim()) : "";
+
+const safeLocation =
+  typeof location === "string" ? escapeRegex(location.trim()) : "";
 
     let filter = {};
 
     // Search by title or description
-    if (search) {
-      filter.$or = [
-        { title: { $regex: search, $options: "i" } },
-        { description: { $regex: search, $options: "i" } }
-      ];
-    }
+   if (safeSearch) {
+  filter.$or = [
+    { title: { $regex: safeSearch, $options: "i" } },
+    { description: { $regex: safeSearch, $options: "i" } }
+  ];
+}
 
-    // Filter by category
-    if (category) {
-      filter.category = {
-        $regex: category,
-        $options: "i"
-      };
-    }
+if (safeCategory) {
+  filter.category = {
+    $regex: safeCategory,
+    $options: "i"
+  };
+}
 
-    // Filter by location
-    if (location) {
-      filter.location = {
-        $regex: location,
-        $options: "i"
-      };
-    }
+if (safeLocation) {
+  filter.location = {
+    $regex: safeLocation,
+    $options: "i"
+  };
+}
 
     const opportunities = await Opportunity.find(filter)
       .populate("company", "companyName sector")
@@ -105,6 +131,11 @@ export const getAllOpportunities = async (req, res) => {
 // GET OPPORTUNITY BY ID
 export const getOpportunityById = async (req, res) => {
   try {
+    if (!isValidId(req.params.id)) {
+  return res.status(400).json({
+    message: "Invalid opportunity ID."
+  });
+}
     const opportunity = await Opportunity.findById(req.params.id)
       .populate("company", "companyName sector website");
 
@@ -127,6 +158,11 @@ export const getOpportunityById = async (req, res) => {
 // UPDATE OPPORTUNITY (OWNER ONLY)
 export const updateOpportunity = async (req, res) => {
   try {
+    if (!isValidId(req.params.id)) {
+  return res.status(400).json({
+    message: "Invalid opportunity ID."
+  });
+}
     const allowedFields = [
       "title",
       "category",
@@ -143,6 +179,39 @@ export const updateOpportunity = async (req, res) => {
         updates[field] = req.body[field];
       }
     });
+    if (Object.keys(updates).length === 0) {
+  return res.status(400).json({
+    message: "No valid fields provided for update."
+  });
+}
+
+for (const [field, value] of Object.entries(updates)) {
+  if (["title", "category", "description", "location"].includes(field)) {
+    if (typeof value !== "string" || !value.trim()) {
+      return res.status(400).json({
+        message: `${field} must contain valid text.`
+      });
+    }
+
+    updates[field] = value.trim();
+  }
+
+  if (field === "budget") {
+    if (!Number.isFinite(Number(value)) || Number(value) < 0) {
+      return res.status(400).json({
+        message: "Budget must be a valid non-negative number."
+      });
+    }
+
+    updates[field] = Number(value);
+  }
+
+  if (field === "status" && !["active", "closed"].includes(value)) {
+    return res.status(400).json({
+      message: "Invalid opportunity status."
+    });
+  }
+}
 
     const opportunity = await Opportunity.findOneAndUpdate(
       {
@@ -178,6 +247,11 @@ export const updateOpportunity = async (req, res) => {
 // DELETE OPPORTUNITY (OWNER ONLY)
 export const deleteOpportunity = async (req, res) => {
   try {
+    if (!isValidId(req.params.id)) {
+  return res.status(400).json({
+    message: "Invalid opportunity ID."
+  });
+}
     const opportunity = await Opportunity.findOneAndDelete({
       _id: req.params.id,
       owner: req.user.id
