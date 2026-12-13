@@ -11,6 +11,7 @@ import messageRoutes from "./routes/messageRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import negotiationRoutes from "./routes/negotiationRoutes.js";
 import verificationRoutes from "./routes/verificationRoutes.js";
+import matchingRoutes from "./routes/matchingRoutes.js";
 
 
 dotenv.config();
@@ -41,6 +42,8 @@ app.use("/api/verifications", verificationRoutes);
 app.get("/", (req, res) => {
   res.send("Welcome to BizConnect API!");
 });
+
+app.use("/api/matching", matchingRoutes);
 
 const startServer = async () => {
   await connectDB();
