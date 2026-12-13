@@ -29,7 +29,9 @@ const partnershipSchema = new mongoose.Schema(
     message: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      minlength: 1,
+      maxlength: 2000
     },
 
     status: {
@@ -42,6 +44,10 @@ const partnershipSchema = new mongoose.Schema(
     timestamps: true
   }
 );
+
+// Improve received and sent request lookups
+partnershipSchema.index({ receiver: 1, createdAt: -1 });
+partnershipSchema.index({ sender: 1, createdAt: -1 });
 
 const Partnership = mongoose.model(
   "Partnership",
