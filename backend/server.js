@@ -12,6 +12,7 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 import negotiationRoutes from "./routes/negotiationRoutes.js";
 import verificationRoutes from "./routes/verificationRoutes.js";
 import matchingRoutes from "./routes/matchingRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 
 dotenv.config();
@@ -44,6 +45,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/matching", matchingRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
 
 const startServer = async () => {
   await connectDB();
