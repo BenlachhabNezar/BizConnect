@@ -26,7 +26,16 @@ export const registerUser = async (req, res) => {
       });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    if (cleanName.length < 2 || cleanName.length > 80) {
+      return res.status(400).json({
+        message: "Name must contain between 2 and 80 characters"
+      });
+    }
+
+    if (
+      cleanEmail.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)
+    ) {
       return res.status(400).json({
         message: "Please enter a valid email address"
       });
@@ -48,7 +57,7 @@ export const registerUser = async (req, res) => {
       });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 12);
 
     const user = await User.create({
       name: cleanName,
@@ -56,7 +65,7 @@ export const registerUser = async (req, res) => {
       password: hashedPassword
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Account created successfully",
       user: {
         id: user._id,
@@ -75,7 +84,7 @@ export const registerUser = async (req, res) => {
 
     console.error("Registration error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Registration failed"
     });
   }
@@ -98,9 +107,15 @@ export const loginUser = async (req, res) => {
       });
     }
 
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({
+        message: "Authentication service is not configured"
+      });
+    }
+
     const user = await User.findOne({
       email: email.trim().toLowerCase()
-    });
+    }).select("+password");
 
     if (!user) {
       return res.status(401).json({
@@ -118,8 +133,7 @@ export const loginUser = async (req, res) => {
 
     const token = jwt.sign(
       {
-        id: user._id,
-        role: user.role
+        id: user._id
       },
       process.env.JWT_SECRET,
       {
@@ -127,7 +141,7 @@ export const loginUser = async (req, res) => {
       }
     );
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Login successful",
       token,
       user: {
@@ -141,7 +155,7 @@ export const loginUser = async (req, res) => {
   } catch (error) {
     console.error("Login error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Login failed"
     });
   }
@@ -159,7 +173,7 @@ export const getProfile = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Profile retrieved successfully",
       user
     });
@@ -167,7 +181,7 @@ export const getProfile = async (req, res) => {
   } catch (error) {
     console.error("Profile error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Error retrieving profile"
     });
   }
