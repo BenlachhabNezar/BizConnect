@@ -17,7 +17,9 @@ const messageSchema = new mongoose.Schema(
     content: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      minlength: 1,
+      maxlength: 2000
     },
 
     isRead: {
@@ -29,6 +31,9 @@ const messageSchema = new mongoose.Schema(
     timestamps: true
   }
 );
+
+messageSchema.index({ conversation: 1, createdAt: 1 });
+messageSchema.index({ conversation: 1, sender: 1, isRead: 1 });
 
 const Message = mongoose.model("Message", messageSchema);
 
