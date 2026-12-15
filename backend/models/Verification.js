@@ -16,14 +16,26 @@ const verificationSchema = new mongoose.Schema(
     },
 
     documents: {
-      type: [String],
-      default: []
+      type: [{
+        type: String,
+        trim: true,
+        maxlength: 2048
+      }],
+      default: [],
+      validate: {
+        validator: (documents) =>
+          documents.length <= 10 &&
+          documents.every((doc) => doc.length > 0),
+        message: "Maximum 10 valid document references allowed."
+      }
     },
 
     message: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      minlength: 10,
+      maxlength: 2000
     },
 
     status: {
@@ -34,6 +46,8 @@ const verificationSchema = new mongoose.Schema(
 
     adminComment: {
       type: String,
+      trim: true,
+      maxlength: 1000,
       default: ""
     },
 
@@ -53,6 +67,11 @@ const verificationSchema = new mongoose.Schema(
   }
 );
 
-const Verification = mongoose.model("Verification", verificationSchema);
+verificationSchema.index({ status: 1, createdAt: -1 });
+
+const Verification = mongoose.model(
+  "Verification",
+  verificationSchema
+);
 
 export default Verification;
