@@ -1,0 +1,90 @@
+.forgot-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f6fb;
+  padding: 20px;
+}
+
+.forgot-card {
+  width: 100%;
+  max-width: 450px;
+  background: white;
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.forgot-logo {
+  display: block;
+  color: #1764c0;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 35px;
+}
+
+.forgot-card h1 {
+  color: #142b49;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.forgot-card > p {
+  color: #68778a;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.forgot-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.forgot-card label {
+  color: #243b53;
+  font-weight: 600;
+}
+
+.forgot-card input {
+  padding: 13px;
+  border: 1px solid #d5deea;
+  border-radius: 7px;
+  outline: none;
+  font-size: 15px;
+}
+
+.forgot-card input:focus {
+  border-color: #1764c0;
+}
+
+.forgot-card button {
+  padding: 14px;
+  margin-top: 10px;
+  background: #1764c0;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.forgot-card button:hover {
+  background: #104d98;
+}
+
+.forgot-message {
+  color: #1764c0;
+  margin-top: 18px;
+}
+
+.back-login {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #1764c0;
+  text-decoration: none;
+}

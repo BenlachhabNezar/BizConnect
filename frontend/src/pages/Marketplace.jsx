@@ -2,10 +2,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Marketplace.css'
+import { useNavigate } from 'react-router-dom'
 
 function Marketplace() {
   const [recherche, setRecherche] = useState('')
   const [categorie, setCategorie] = useState('Toutes')
+  const navigate = useNavigate()
 
   const produits = [
     {
@@ -187,10 +189,8 @@ function Marketplace() {
                   <div className="product-bottom">
                     <strong>{produit.prix}</strong>
 
-                    <button
-                      onClick={() => alert('La fiche détaillée du produit sera ajoutée dans une prochaine étape.')}
-                    >
-                      Voir le produit
+                    <button onClick={() => navigate('/detail-produit', {state: { produit: produit } })} >
+                           Voir le produit
                     </button>
                   </div>
                 </div>
