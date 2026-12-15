@@ -28,7 +28,9 @@ const notificationSchema = new mongoose.Schema(
     content: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      minlength: 1,
+      maxlength: 500
     },
 
     relatedId: {
@@ -45,6 +47,9 @@ const notificationSchema = new mongoose.Schema(
     timestamps: true
   }
 );
+
+notificationSchema.index({ recipient: 1, createdAt: -1 });
+notificationSchema.index({ recipient: 1, isRead: 1 });
 
 const Notification = mongoose.model(
   "Notification",

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import Notification from "../models/Notification.js";
 
-// Get all notifications
+// GET ALL NOTIFICATIONS
 export const getNotifications = async (req, res) => {
   try {
     const notifications = await Notification.find({
@@ -10,14 +10,19 @@ export const getNotifications = async (req, res) => {
       .populate("sender", "name email")
       .sort({ createdAt: -1 });
 
-    res.status(200).json(notifications);
+    return res.status(200).json(notifications);
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Get notifications error:", error);
+
+    return res.status(500).json({
+      message: "Server error while retrieving notifications"
+    });
   }
 };
 
-// Get unread notifications count
+
+// GET UNREAD NOTIFICATIONS COUNT
 export const getUnreadCount = async (req, res) => {
   try {
     const count = await Notification.countDocuments({
@@ -25,17 +30,26 @@ export const getUnreadCount = async (req, res) => {
       isRead: false
     });
 
-    res.status(200).json({ unreadCount: count });
+    return res.status(200).json({
+      unreadCount: count
+    });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Unread count error:", error);
+
+    return res.status(500).json({
+      message: "Server error while counting notifications"
+    });
   }
 };
 
-// Mark one notification as read
+
+// MARK ONE NOTIFICATION AS READ
 export const markNotificationAsRead = async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
         message: "Invalid notification ID"
       });
@@ -43,11 +57,16 @@ export const markNotificationAsRead = async (req, res) => {
 
     const notification = await Notification.findOneAndUpdate(
       {
-        _id: req.params.id,
+        _id: id,
         recipient: req.user.id
       },
-      { isRead: true },
-      { new: true }
+      {
+        $set: { isRead: true }
+      },
+      {
+        new: true,
+        runValidators: true
+      }
     );
 
     if (!notification) {
@@ -56,47 +75,62 @@ export const markNotificationAsRead = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Notification marked as read",
       notification
     });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Mark notification as read error:", error);
+
+    return res.status(500).json({
+      message: "Server error while updating notification"
+    });
   }
 };
 
-// Mark all notifications as read
+
+// MARK ALL NOTIFICATIONS AS READ
 export const markAllAsRead = async (req, res) => {
   try {
-    await Notification.updateMany(
+    const result = await Notification.updateMany(
       {
         recipient: req.user.id,
         isRead: false
       },
-      { isRead: true }
+      {
+        $set: { isRead: true }
+      }
     );
 
-    res.status(200).json({
-      message: "All notifications marked as read"
+    return res.status(200).json({
+      message: "All notifications marked as read",
+      modifiedCount: result.modifiedCount
     });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Mark all notifications as read error:", error);
+
+    return res.status(500).json({
+      message: "Server error while updating notifications"
+    });
   }
 };
 
-// Delete one notification
+
+// DELETE ONE NOTIFICATION
 export const deleteNotification = async (req, res) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
         message: "Invalid notification ID"
       });
     }
 
     const notification = await Notification.findOneAndDelete({
-      _id: req.params.id,
+      _id: id,
       recipient: req.user.id
     });
 
@@ -106,11 +140,15 @@ export const deleteNotification = async (req, res) => {
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Notification deleted successfully"
     });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Delete notification error:", error);
+
+    return res.status(500).json({
+      message: "Server error while deleting notification"
+    });
   }
 };
