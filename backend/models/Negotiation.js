@@ -37,34 +37,42 @@ const negotiationSchema = new mongoose.Schema(
       required: true,
       min: 0
     },
+
     counterOfferPrice: {
-  type: Number,
-  min: 0,
-  default: null
-},
+      type: Number,
+      min: 0,
+      default: null
+    },
 
-counterOfferQuantity: {
-  type: Number,
-  min: 1,
-  default: null
-},
+    counterOfferQuantity: {
+      type: Number,
+      min: 1,
+      default: null
+    },
 
-counterOfferMessage: {
-  type: String,
-  trim: true,
-  default: ""
-},
+    counterOfferMessage: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      default: ""
+    },
 
     quantity: {
       type: Number,
       required: true,
-      min: 1
+      min: 1,
+      validate: {
+        validator: Number.isInteger,
+        message: "Quantity must be an integer"
+      }
     },
 
     message: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      minlength: 1,
+      maxlength: 2000
     },
 
     status: {
@@ -83,6 +91,10 @@ counterOfferMessage: {
     timestamps: true
   }
 );
+
+negotiationSchema.index({ seller: 1, status: 1, createdAt: -1 });
+negotiationSchema.index({ buyer: 1, status: 1, createdAt: -1 });
+negotiationSchema.index({ product: 1 });
 
 const Negotiation = mongoose.model(
   "Negotiation",
