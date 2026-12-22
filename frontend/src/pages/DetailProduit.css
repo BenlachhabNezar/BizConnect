@@ -1,0 +1,186 @@
+
+.detail-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #19304d;
+  font-family: Arial, sans-serif;
+}
+
+.detail-header {
+  height: 75px;
+  padding: 0 7%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.detail-logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #1764c0;
+  text-decoration: none;
+}
+
+.detail-header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.detail-header nav a,
+.detail-account {
+  text-decoration: none;
+  color: #34465e;
+  font-weight: 600;
+}
+
+.detail-account {
+  color: #1764c0;
+}
+
+.detail-container {
+  max-width: 1150px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+.detail-back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #1764c0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.detail-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.detail-info {
+  padding: 15px 0;
+}
+
+.detail-category {
+  display: inline-block;
+  background: #eaf2ff;
+  color: #1764c0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.detail-info h1 {
+  font-size: 30px;
+  margin: 20px 0 12px;
+}
+
+.detail-company {
+  color: #718096;
+}
+
+.detail-info h2 {
+  color: #1764c0;
+  font-size: 28px;
+  margin: 25px 0;
+}
+
+.detail-description {
+  color: #68778a;
+  line-height: 1.8;
+}
+
+.detail-data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.detail-data div {
+  background: #f5f7fb;
+  padding: 18px;
+  border-radius: 8px;
+}
+
+.detail-data span,
+.detail-data strong {
+  display: block;
+}
+
+.detail-data span {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.detail-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detail-buttons a {
+  padding: 13px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+}
+
+.detail-contact {
+  background: #1764c0;
+  color: white;
+}
+
+.detail-request {
+  border: 1px solid #1764c0;
+  color: #1764c0;
+}
+
+.detail-footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+  background: white;
+}
+
+@media (max-width: 768px) {
+  .detail-header {
+    height: auto;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .detail-header nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .detail-content {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .detail-image img {
+    height: 280px;
+  }
+
+  .detail-info h1 {
+    font-size: 24px;
+  }
+}

@@ -8,6 +8,8 @@ import ProfilEntreprise from './pages/ProfilEntreprise'
 import SmartMatching from './pages/SmartMatching'
 import Marketplace from './pages/Marketplace'
 import Opportunites from './pages/Opportunites'
+import MotDePasseOublie from './pages/MotDePasseOublie'
+import DetailProduit from './pages/DetailProduit'
 import './App.css'
 
 function App() {
@@ -21,6 +23,8 @@ function App() {
         <Route path="/smart-matching" element={<SmartMatching />} />
         <Route path="/marketplace" element={<Marketplace />} />
         <Route path="/opportunites" element={<Opportunites />} />
+        <Route path="/mot-de-passe-oublie" element={<MotDePasseOublie />}/>
+        <Route path="/detail-produit" element={<DetailProduit />} />
       </Routes>
     </BrowserRouter>
   )
